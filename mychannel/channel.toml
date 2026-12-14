@@ -1,0 +1,83 @@
+# A FAST (free ad-supported streaming TV) channel. `fastchan prepare` after editing.
+[channel]
+name = "Campus FAST"
+id = "campus-fast"
+segment_duration = 4          # seconds; ad and break durations must be multiples of it
+window_segments = 6           # live playlist sliding window
+epoch = "2026-01-01T00:00:00Z" # channel clock origin (the loop restarts from here)
+
+[profile]                     # every asset is conformed to this, so splices are seamless
+width = 640
+height = 360
+fps = 25
+video_bitrate = "800k"
+audio_bitrate = "96k"
+
+[slate]                       # what the house feed shows during breaks (replaced by ads in SSAI)
+file = "assets/slate.mp4"
+
+[ads]
+default_break_duration = 4
+frequency_cap_per_hour = 100  # per viewer session and ad. Real channels use ~2; raised here so the demo ads never get capped out
+
+[[program]]
+id = "lecture"
+title = "MITx Circuits and Electronics"
+description = "Meet the faculty and see what the introductory MITx circuits course covers."
+genre = "Education"
+file = "assets/lecture.mp4"
+breaks = [36.0, 88.0]
+break_duration = [4, 20]
+
+[[program]]
+id = "campus-news"
+title = "American University Students Talk About Wikipedia"
+description = "Students share their experiences with Wikipedia in a series of short interviews."
+genre = "News"
+file = "assets/campus-news.mp4"
+breaks = [24.0, 50.0]
+break_duration = [4, 4]
+
+[[program]]
+id = "club"
+title = "University of Leeds Baxter Robot Demonstration"
+description = "Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project."
+genre = "Science"
+file = "assets/club.mp4"
+breaks = [36.0, 76.0]
+break_duration = [20, 4]
+
+# ---- Ads. The viewer's `device` (set in the player's settings) decides which colour ads they get.
+# ---- Each break plays one ad between segments of the main programmes, in randomized order.
+[[ad]]
+id = "laptop-orange"
+advertiser = "Laptop Ad 1 (orange)"
+file = "assets/ad_laptop_orange.mp4"
+targeting = { geo = [], device = ["laptop"] }   # empty list = any
+
+[[ad]]
+id = "laptop-purple"
+advertiser = "Laptop Ad 2 (purple)"
+file = "assets/ad_laptop_purple.mp4"
+targeting = { geo = [], device = ["laptop"] }
+
+[[ad]]
+id = "mobile-green"
+advertiser = "Mobile Ad 1 (green)"
+file = "assets/ad_mobile_green.mp4"
+targeting = { geo = [], device = ["mobile"] }
+
+[[ad]]
+id = "mobile-blue"
+advertiser = "Mobile Ad 2 (blue)"
+file = "assets/ad_mobile_blue.mp4"
+targeting = { geo = [], device = ["mobile"] }
+
+[[ad]]
+id = "amagi"
+advertiser = "Amagi"
+file = "assets/ad_amagi.mp4"               # made by: python scripts/fetch_amagi_ad.py  (YouTube 36 s - 55 s)
+targeting = { geo = [], device = [] }       # plays for every device
+
+[schedule]
+order = ["lecture", "campus-news", "club"]   # looped forever
